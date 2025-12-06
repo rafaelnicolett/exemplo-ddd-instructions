@@ -1,0 +1,42 @@
+# Application Configuration
+spring:
+  application:
+    name: ddd-example
+  
+  # H2 Database Configuration
+  datasource:
+    url: jdbc:h2:mem:ddddb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # H2 Console (para desenvolvimento)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # Recria o banco a cada inicialização
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+    defer-datasource-initialization: true  # Permite data.sql após criação das tabelas
+
+# Logging
+logging:
+  level:
+    com.mba.ddd: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Mock Gateway Configuration
+payment:
+  gateway:
+    mock:
+      enabled: true
+      approval-rate: 90  # 90% de aprovação
